@@ -1,0 +1,39 @@
+{
+  "env": {
+    "browser": true,
+    "es2021": true
+  },
+  "extends": ["plugin:vue/essential", "standard"],
+  "parserOptions": {
+    "ecmaVersion": "latest",
+    "parser": "@typescript-eslint/parser",
+    "sourceType": "module"
+  },
+  "plugins": ["vue", "@typescript-eslint"],
+  "rules": {
+      // 关闭缩进检查
+      "indent": "off",
+
+      // 关闭空格相关检查
+      "space-before-function-paren": "off",
+      "space-in-parens": "off",
+      "no-multi-spaces": "off",
+
+      // 关闭换行、结尾空格检查
+      "eol-last": "off",
+      "no-trailing-spaces": "off",
+
+      // 关闭 vue 文件中的模板缩进检查
+      "vue/html-indent": "off",
+
+      // 关闭 vue 模板中标签换行、空格检查
+      "vue/script-indent": "off",
+      "vue/html-closing-bracket-spacing": "off",
+      "vue/max-attributes-per-line": "off",
+
+      "camelcase": "off",
+      "no-unused-vars": "off",
+      "comma-dangle": "off",
+      "vue/multi-word-component-names": "off"
+  }
+}

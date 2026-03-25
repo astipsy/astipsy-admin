@@ -1,0 +1,17 @@
+syntax = "v1"
+
+type AdminIdRequest {
+	ID int32 `path:"id"`
+}
+
+type AdminIdResponse {
+	ID int32 `json:"id"`
+}
+
+import (
+	"api/admin/common.api"
+	"api/admin/auth.api"
+	"api/admin/user.api"
+	"api/admin/rbac.api"
+)
+

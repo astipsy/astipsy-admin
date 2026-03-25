@@ -1,0 +1,128 @@
+syntax = "v1"
+
+type UserListRequest {
+    Page int `form:"page,optional"`
+    Limit int `form:"limit,optional"`
+    Username string `form:"username,optional"`
+    Email string `form:"email,optional"`
+    Status int64 `form:"status,optional"`
+    DepartmentID int64 `form:"department_id,optional"`
+}
+
+type UserListResponse {
+    ID int32 `json:"id"`
+    Username string `json:"username"`
+    Avatar string `json:"avatar"`
+    Email string `json:"email"`
+    Status int32 `json:"status"`
+    DepartmentID int32 `json:"department_id"`
+    CreatedAt string `json:"created_at"`
+}
+
+type UserResponse {
+    Total int64 `json:"total"`
+    List []UserListResponse `json:"list"`
+}
+
+type UserUpdateRequest {
+    Username string `json:"username"`
+    Email string `json:"email"`
+    Password string `json:"password,optional"`
+    Avatar string `json:"avatar,optional"`
+    Roles []int32 `json:"roles,optional"`
+    DepartmentID int32 `json:"department_id,optional"`
+    Jobs []int32 `json:"jobs,optional"`
+    Status int32 `json:"status,optional"`
+}
+
+type UserShowResponse {
+     ID int32 `json:"id"`
+     Username string `json:"username"`
+     Avatar string `json:"avatar"`
+     Email string `json:"email"`
+     Roles []int32 `json:"roles"`
+     DepartmentID int32 `json:"department_id"`
+     Jobs []int32 `json:"jobs"`
+     Status int32 `json:"status"`
+     CreatedAt string `json:"created_at"`
+}
+
+type UserCreateResponse {
+    ID int32 `json:"id"`
+}
+
+type LoginLogRequest {
+    Page int `form:"page,optional"`
+    Limit int `form:"limit,optional"`
+}
+
+type OperateLogRequest {
+    Page int `form:"page,optional"`
+    Limit int `form:"limit,optional"`
+    Scope string `form:"scope,optional"`
+}
+
+type LoginLogListResponse {
+    ID       int32  `json:"id"`
+    Account  string `json:"account"`
+    Browser  string `json:"browser"`
+    Platform string `json:"platform"`
+    LoginIP  string `json:"login_ip"`
+    Status   int32  `json:"status"`
+    LoginAt  string `json:"login_at"`
+}
+
+type LoginLogResponse {
+    Total int64 `json:"total"`
+    List []LoginLogListResponse `json:"list"`
+}
+
+type OperateLogListResponse {
+    ID         int32  `json:"id"`
+    Creator    string `json:"creator"`
+    Module     string `json:"module"`
+    Action     string `json:"action"`
+    HttpMethod string `json:"http_method"`
+    HttpCode   int32  `json:"http_code"`
+    TimeTaken  int32  `json:"time_taken"`
+    Params     string `json:"params"`
+}
+
+type OperateLogResponse {
+    Total int64 `json:"total"`
+    List []OperateLogListResponse `json:"list"`
+}
+
+@server(
+    group: admin/user
+    prefix: /admin
+    middleware: AdminAccess
+)
+service backend-api {
+    @handler AdminUsersList
+    get /users (UserListRequest) returns (UserResponse)
+
+    @handler AdminUsersShow
+    get /users/:id (AdminIdRequest) returns (UserShowResponse)
+
+    @handler AdminUsersCreate
+    post /users (UserUpdateRequest) returns (UserCreateResponse)
+
+    @handler AdminUsersUpdate
+    put /users/:id (UserUpdateRequest)
+
+    @handler AdminUsersDelete
+    delete /users/:id (AdminIdRequest)
+
+    @handler AdminUsersEnable
+    put /users/enable/:id (AdminIdRequest)
+
+    @handler AdminUserExport
+    get /user/export
+
+    @handler AdminLoginLog
+    get /user/login/log (LoginLogRequest) returns (LoginLogResponse)
+
+    @handler AdminOperateLog
+    get /user/operate/log (OperateLogRequest) returns (OperateLogResponse)
+}

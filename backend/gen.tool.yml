@@ -1,0 +1,21 @@
+version: "0.1"
+database:
+  dsn: "pathology:pGfdfyF7ww4MdCjw@tcp(47.108.143.146:3306)/pathology?parseTime=true&loc=Local"
+  # input mysql or postgres or sqlite or sqlserver
+  db: "mysql"
+  # enter the required data table or leave it blank.You can input : orders,users,goods
+  onlyModel: true
+  # specify a directory for output
+  outPath: "./internal/dao"
+  # query code file name, default: gen.go
+  outFile: ""
+  # generate unit test for query code
+  withUnitTest: false
+  # generated model code's package name
+  modelPkgName: "dao"
+  # generate with pointer when field is nullable
+  fieldNullable: true
+  # generate field with gorm index tag
+  fieldWithIndexTag: true
+  # generate field with gorm column type tag
+  fieldWithTypeTag: true

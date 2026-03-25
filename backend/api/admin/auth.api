@@ -1,0 +1,78 @@
+syntax = "v1"
+
+type LoginRequest {
+	Email    string `json:"email"`
+	Password string `json:"password"`
+	Remember bool   `json:"remember,optional"`
+}
+
+type LoginResponse {
+	Token string `json:"token"`
+}
+
+type UserOnlineUpdateRequest {
+	Avatar   string `json:"avatar,optional"`
+	Username string `json:"username,optional"`
+	Email    string `json:"email,optional"`
+	Password string `json:"password,optional"`
+}
+
+type OnlinePermissionResponse {
+	ID int32 `json:"id"`
+	ParentID int32 `json:"parent_id"`
+	PermissionName string `json:"permission_name"`
+	Type int32 `json:"type"`
+	Icon string `json:"icon"`
+	Component string `json:"component"`
+	Module string `json:"module"`
+	PermissionMark string `json:"permission_mark"`
+	Route string `json:"route"`
+	Redirect string `json:"redirect"`
+	Keepalive int32 `json:"keepalive"`
+	Hidden int32 `json:"hidden"`
+	ActiveMenu string `json:"active_menu"`
+}
+
+type OnlineResponse {
+	ID int32 `json:"id"`
+	Username string `json:"username"`
+	Email string `json:"email"`
+	Avatar string `json:"avatar"`
+	Permissions []OnlinePermissionResponse `json:"permissions"`
+	Roles []string `json:"roles"`
+	RememberToken string `json:"rememberToken"`
+	Status int32 `json:"status"`
+	From string `json:"from"`
+}
+
+type AdminUploadResponse {
+	Path string `json:"path"`
+}
+
+@server(
+	group: admin/auth
+	prefix: /admin
+)
+service backend-api {
+	@handler AdminLogin
+	post /login (LoginRequest) returns (LoginResponse)
+}
+
+@server(
+	group: admin/auth
+	prefix: /admin
+	middleware: AdminAccess
+)
+service backend-api {
+	@handler AdminLogout
+	post /logout
+
+	@handler AdminOnline
+	get /user/online returns (OnlineResponse)
+
+	@handler AdminOnlineUpdate
+	post /user/online (UserOnlineUpdateRequest)
+
+	@handler AdminUpload
+	post /upload/image returns (AdminUploadResponse)
+}

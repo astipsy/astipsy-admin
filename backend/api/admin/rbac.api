@@ -1,0 +1,319 @@
+syntax = "v1"
+
+type RoleListRequest {
+	RoleName string `form:"role_name,optional"`
+	ID       int32  `form:"id,optional"`
+}
+
+type RoleNode {
+	ID int32 `json:"id"`
+	PermissionName string `json:"permission_name"`
+}
+
+type RoleListResponse {
+	ID        int32 `json:"id"`
+	ParentID  int32 `json:"parent_id"`
+	RoleName  string `json:"role_name"`
+	Identify  string `json:"identify"`
+	Desc      string `json:"desc"`
+	Status    int32 `json:"status"`
+	CreatedAt string `json:"created_at"`
+	Permissions []RoleNode `json:"permissions"`
+	Departments []int32 `json:"departments"`
+	Children  []RoleListResponse `json:"children"`
+}
+
+type RoleResponse {
+	Total int64 `json:"total"`
+	List []RoleListResponse `json:"list"`
+}
+
+type RoleShowRequest {
+	ID   int32  `path:"id"`
+	From string `form:"from,optional"`
+}
+
+type RoleShowResponse {
+	Id          int32       `json:"id"`
+	ParentId    int32       `json:"parent_id"`
+	RoleName    string      `json:"role_name"`
+	Identify    string      `json:"identify"`
+	Description string      `json:"description"`
+	Departments []int32     `json:"departments"`
+	Permissions []RoleNode  `json:"permissions"`
+	CreatedAt   string      `json:"created_at"`
+}
+
+type RoleUpdateRequest {
+	ParentID    int32   `json:"parent_id,optional"`
+	RoleName    string  `json:"role_name"`
+	Identify    string  `json:"identify"`
+	Description string  `json:"description,optional"`
+	Departments []int32 `json:"departments,optional"`
+	Permissions []int32 `json:"permissions,optional"`
+}
+
+type PermissionListRequest {
+	PermissionName string `form:"permission_name,optional"`
+	From           string `form:"from,optional"`
+}
+
+type PermissionActions {
+	ID int32 `json:"id"`
+	PermissionName string `json:"permission_name"`
+	PermissionMark string `json:"permission_mark"`
+}
+
+type PermissionShowResponse {
+	ID int32 `json:"id"`
+	ParentID int32 `json:"parent_id"`
+	PermissionName string `json:"permission_name"`
+	Type int32 `json:"type"`
+	Icon string `json:"icon"`
+	Component string `json:"component"`
+	Module string `json:"module"`
+	PermissionMark string `json:"permission_mark"`
+	Route string `json:"route"`
+	Redirect string `json:"redirect"`
+	Keepalive int32 `json:"keepalive"`
+	Hidden int32 `json:"hidden"`
+	ActiveMenu string `json:"active_menu"`
+	Sort int32 `json:"sort"`
+	CreatedAt string `json:"created_at"`
+}
+
+type PermissionListResponse {
+	PermissionShowResponse
+	Actions []PermissionActions `json:"actions"`
+	Children []PermissionListResponse `json:"children"`
+}
+
+type PermissionResponse {
+	Total int64 `json:"total"`
+	List []PermissionListResponse `json:"list"`
+}
+
+type PermissionUpdateRequest {
+	ParentID       int32  `json:"parent_id,optional"`
+	Type           int32  `json:"type,optional"`
+	PermissionName string `json:"permission_name,optional"`
+	Module         string `json:"module,optional"`
+	Route          string `json:"route,optional"`
+	Redirect       string `json:"redirect,optional"`
+	Sort           int32  `json:"sort,optional"`
+	PermissionMark string `json:"permission_mark,optional"`
+	Icon           string `json:"icon,optional"`
+	Component      string `json:"component,optional"`
+	Hidden         int32  `json:"hidden,optional"`
+	Keepalive      int32  `json:"keepalive,optional"`
+	ActiveMenu     string `json:"active_menu,optional"`
+	Actions        bool   `json:"actions,optional"`
+}
+
+type DepartmentListRequest {
+	DepartmentName string `form:"department_name,optional"`
+}
+
+type DepartmentShowResponse {
+	Id int32 `json:"id"`
+	ParentId int32 `json:"parent_id"`
+	DepartmentName string `json:"department_name"`
+	Principal string `json:"principal"`
+	Mobile string `json:"mobile"`
+	Email string `json:"email"`
+	Status int32 `json:"status"`
+	Sort int32 `json:"sort"`
+	CreatedAt string `json:"created_at"`
+}
+
+type DepartmentListResponse {
+	DepartmentShowResponse
+	Children []DepartmentListResponse `json:"children"`
+}
+
+type DepartmentResponse {
+	Total int64 `json:"total"`
+	List []DepartmentListResponse `json:"list"`
+}
+
+type DepartmentUpdateRequest {
+	ParentID       int32  `json:"parent_id,optional"`
+	DepartmentName string `json:"department_name"`
+	Principal      string `json:"principal,optional"`
+	Mobile         string `json:"mobile,optional"`
+	Email          string `json:"email,optional"`
+	Sort           int32  `json:"sort,optional"`
+	Status         int32  `json:"status,optional"`
+}
+
+type JobListRequest {
+	Page    int  `form:"page,optional"`
+	Limit   int  `form:"limit,optional"`
+	JobName string `form:"job_name,optional"`
+}
+
+type JobListResponse {
+	Id int32 `json:"id"`
+	JobName string `json:"job_name"`
+	Coding string `json:"coding"`
+	Status int32 `json:"status"`
+	Sort int32 `json:"sort"`
+	Description string `json:"description"`
+	CreatedAt string `json:"created_at"`
+}
+
+type JobResponse {
+	Total int64 `json:"total"`
+	List []JobListResponse `json:"list"`
+}
+
+type JobUpdateRequest {
+	JobName     string `json:"job_name"`
+	Coding      string `json:"coding,optional"`
+	Status      int32  `json:"status,optional"`
+	Sort        int32  `json:"sort,optional"`
+	Description string `json:"description,optional"`
+}
+
+type ModulesListResponse {
+	ID int32 `json:"id"`
+	Name string `json:"name"`
+	Identifier string `json:"identifier"`
+	Description string `json:"description"`
+}
+
+type ModulesResponse {
+	Total int64 `json:"total"`
+	List []ModulesListResponse `json:"list"`
+}
+
+type ModulesCreateRequest {
+	Name     	string `json:"name"`
+	Identifier 	string `json:"identifier"`
+	Description string `json:"description,optional"`
+}
+
+type ModulesUpdateRequest {
+	Name     	string `json:"name"`
+	Description string `json:"description,optional"`
+}
+
+@server(
+	group: admin/permission
+	prefix: /admin/permissions
+	middleware: AdminAccess
+)
+service backend-api {
+
+	@handler AdminRolesList
+	get /roles (RoleListRequest) returns (RoleResponse)
+
+	@handler AdminRolesShow
+	get /roles/:id (RoleShowRequest) returns (RoleShowResponse)
+
+	@handler AdminRolesCreate
+	post /roles (RoleUpdateRequest) returns (AdminIdResponse)
+
+	@handler AdminRolesUpdate
+	put /roles/:id (RoleUpdateRequest) returns (AdminIdResponse)
+
+	@handler AdminRolesDelete
+	delete /roles/:id (AdminIdRequest)
+
+	@handler AdminRolesEnable
+	put /roles/enable/:id (AdminIdRequest)
+
+	@handler AdminPermissionsList
+	get /permissions (PermissionListRequest) returns (PermissionResponse)
+
+	@handler AdminPermissionsShow
+	get /permissions/:id (AdminIdRequest) returns (PermissionShowResponse)
+
+	@handler AdminPermissionsCreate
+	post /permissions (PermissionUpdateRequest) returns (AdminIdResponse)
+
+	@handler AdminPermissionsUpdate
+	put /permissions/:id (PermissionUpdateRequest) returns (AdminIdResponse)
+
+	@handler AdminPermissionsDelete
+	delete /permissions/:id (AdminIdRequest)
+
+	@handler AdminPermissionsEnable
+	put /permissions/enable/:id (AdminIdRequest)
+
+	@handler AdminDepartmentsList
+	get /departments (DepartmentListRequest) returns (DepartmentResponse)
+
+	@handler AdminDepartmentsShow
+	get /departments/:id (AdminIdRequest) returns (DepartmentShowResponse)
+
+	@handler AdminDepartmentsCreate
+	post /departments (DepartmentUpdateRequest) returns (AdminIdResponse)
+
+	@handler AdminDepartmentsUpdate
+	put /departments/:id (DepartmentUpdateRequest) returns (AdminIdResponse)
+
+	@handler AdminDepartmentsDelete
+	delete /departments/:id (AdminIdRequest)
+
+	@handler AdminDepartmentsEnable
+	put /departments/enable/:id (AdminIdRequest)
+
+	@handler AdminJobsList
+	get /jobs (JobListRequest) returns (JobResponse)
+
+	@handler AdminJobsShow
+	get /jobs/:id (AdminIdRequest) returns (JobListResponse)
+
+	@handler AdminJobsCreate
+	post /jobs (JobUpdateRequest) returns (AdminIdResponse)
+
+	@handler AdminJobsUpdate
+	put /jobs/:id (JobUpdateRequest) returns (AdminIdResponse)
+
+	@handler AdminJobsDelete
+	delete /jobs/:id (AdminIdRequest)
+
+	@handler AdminJobsEnable
+	put /jobs/enable/:id (AdminIdRequest)
+
+	@handler AdminModulesList
+	get /modules returns (ModulesResponse)
+
+	@handler AdminModulesShow
+	get /modules/:id (AdminIdRequest) returns (ModulesListResponse)
+
+	@handler AdminModulesCreate
+	post /modules (ModulesCreateRequest) returns (AdminIdResponse)
+
+	@handler AdminModulesUpdate
+	put /modules/:id (ModulesUpdateRequest) returns (AdminIdResponse)
+
+	@handler AdminModulesDelete
+	delete /modules/:id (AdminIdRequest)
+}
+
+type LabelValueResponse {
+	Label string `json:"label"`
+	Value string `json:"value"`
+}
+
+type AdminOptionsComponentsRequest {
+	Module string `form:"module,optional"`
+}
+
+@server(
+	group: admin/permission
+	prefix: /admin/options
+	middleware: AdminAccess
+)
+service backend-api {
+	@handler AdminOptionsComponents
+	get /components (AdminOptionsComponentsRequest) returns ([]LabelValueResponse)
+
+	@handler AdminOptionsModules
+	get /modules returns ([]LabelValueResponse)
+
+	@handler AdminOptionsControllers
+	get /controllers (AdminOptionsComponentsRequest) returns ([]LabelValueResponse)
+}

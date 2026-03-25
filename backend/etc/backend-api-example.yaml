@@ -1,0 +1,4 @@
+Name: backend-api
+Host: 0.0.0.0
+Port: 8888
+DataSource: "pathology:pGfdfyF7ww4MdCjw@tcp(47.108.143.146:3306)/pathology?parseTime=true&loc=Local"

@@ -1,0 +1,11 @@
+syntax = "v1"
+
+//@server(
+//	group: admin/common
+//	prefix: /admin
+//	middleware: AdminAccess
+//)
+//service backend-api {
+//	@handler AdminUpload
+//	post /admin/upload/image returns (AdminResp)
+//}
